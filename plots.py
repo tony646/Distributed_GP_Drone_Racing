@@ -21,7 +21,7 @@ COLORS = ['#2866b1','#e68118','#149479','#a1458b','#79a337',
           '#694abd','#d45345','#41a8c4','#ac5e2e','#387485']
 GUIDED = '#005bb5'
 BASE = '#bd2350'
-BLOCK = '#d78a42'
+BLOCK = '#773410'
 GATE = '#347667'
 
 
@@ -44,8 +44,8 @@ def draw_course(ax):
     rays /= np.linalg.norm(rays, ord=6, axis=-1, keepdims=True)
     for k, (origin, rotation, size) in enumerate(zip(*solids())):
         mesh = origin + (rays*size) @ rotation.T
-        color = BLOCK if k < len(C.OBSTACLES) else GATE
-        ax.plot_surface(*np.moveaxis(mesh, -1, 0), color=color, alpha=.35, linewidth=0, shade=False,
+        color, opacity = (BLOCK, .68) if k < len(C.OBSTACLES) else (GATE, .35)
+        ax.plot_surface(*np.moveaxis(mesh, -1, 0), color=color, alpha=opacity, linewidth=0, shade=False,
                         antialiased=False, zorder=2)
     for phase in np.linspace(0, 1, len(C.SECTORS)+1)[:-1]:
         cross = xyz(phase, np.array([[-C.LIMITS[0], 0], [C.LIMITS[0], 0]]))
